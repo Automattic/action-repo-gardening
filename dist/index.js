@@ -111003,6 +111003,17 @@ async function sendOpenAiRequest(message, responseFormat = "plain") {
 		setFailed(`openai: Error sending message to OpenAI: ${error}`);
 	}
 }
+// src/utils/slack/escape-mrkdwn.ts
+/**
+* Escapes the characters Slack parses as mentions and links in mrkdwn text.
+*
+* @see https://docs.slack.dev/messaging/formatting-message-text/#escaping
+* @param text - untrusted text.
+* @return text safe to embed in mrkdwn.
+*/
+function escapeMrkdwn(text) {
+	return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 // ../../../node_modules/.pnpm/@slack+web-api@7.15.1_debug@4.4.3_supports-color@10.2.2__supports-color@10.2.2/node_modules/@slack/web-api/dist/errors.js
 var require_errors = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -131344,7 +131355,7 @@ async function sendSlackMessage(message, channel, payload, customMessageFormat =
 					type: "section",
 					text: {
 						type: "mrkdwn",
-						text: `PR created by ${user?.login ?? "<unknown>"} in the <${repository.html_url}|${repository.full_name}> repo.`
+						text: `PR created by ${user?.login ?? "unknown user"} in the <${repository.html_url}|${repository.full_name}> repo.`
 					}
 				},
 				{ type: "divider" },
@@ -131352,7 +131363,7 @@ async function sendSlackMessage(message, channel, payload, customMessageFormat =
 					type: "section",
 					text: {
 						type: "mrkdwn",
-						text: `<${html_url}|${title}>`
+						text: `<${html_url}|${escapeMrkdwn(title)}>`
 					},
 					accessory: {
 						type: "button",
@@ -131367,7 +131378,7 @@ async function sendSlackMessage(message, channel, payload, customMessageFormat =
 					}
 				}
 			],
-			text: `${message} -- <${html_url}|${title}>`,
+			text: `${message} -- <${html_url}|${escapeMrkdwn(title)}>`,
 			mrkdwn: true,
 			unfurl_links: false,
 			unfurl_media: false
@@ -131398,7 +131409,7 @@ async function sendSlackMessage(message, channel, payload, customMessageFormat =
 					type: "section",
 					text: {
 						type: "mrkdwn",
-						text: `<${html_url}|${title}>`
+						text: `<${html_url}|${escapeMrkdwn(title)}>`
 					},
 					accessory: {
 						type: "button",
@@ -131413,7 +131424,7 @@ async function sendSlackMessage(message, channel, payload, customMessageFormat =
 					}
 				}
 			],
-			text: `Error sending message to Slack: -- <${html_url}|${title}>`,
+			text: `Error sending message to Slack: -- <${html_url}|${escapeMrkdwn(title)}>`,
 			mrkdwn: true,
 			unfurl_links: false,
 			unfurl_media: false
@@ -131746,7 +131757,7 @@ async function checkIfDocsNeeded(payload, octokit) {
 		const slackToken = getInput("slack_token");
 		if (slackProductAmbassadorsChannel && slackToken) {
 			debug(`check-if-docs-needed: Sending Slack notification for PR #${number}.`);
-			let slackMessage = `This PR was flagged as requiring documentation updates. Please review and update the docs if needed.\n\n*AI reasoning:* ${reason}`;
+			let slackMessage = `This PR was flagged as requiring documentation updates. Please review and update the docs if needed.\n\n*AI reasoning:* ${escapeMrkdwn(reason)}`;
 			if (linearIssue) slackMessage += `\n\nA Linear issue was created to track this: *<${linearIssue.url}|${linearIssue.identifier}>*`;
 			try {
 				await sendSlackMessage(slackMessage, slackProductAmbassadorsChannel, payload);
@@ -131951,11 +131962,11 @@ function formatSlackMessage$2(payload, channel, message) {
 				type: "section",
 				text: {
 					type: "mrkdwn",
-					text: `<${html_url}|${title}>`
+					text: `<${html_url}|${escapeMrkdwn(title)}>`
 				}
 			}
 		],
-		text: `${dris} ${message} -- <${html_url}|${title}>`,
+		text: `${dris} ${message} -- <${html_url}|${escapeMrkdwn(title)}>`,
 		mrkdwn: true,
 		unfurl_links: false,
 		unfurl_media: false
@@ -132351,7 +132362,7 @@ function formatSlackMessage$1(payload, channel, message) {
 				type: "section",
 				text: {
 					type: "mrkdwn",
-					text: `<${html_url}|${title}>`
+					text: `<${html_url}|${escapeMrkdwn(title)}>`
 				},
 				accessory: {
 					type: "button",
@@ -132366,7 +132377,7 @@ function formatSlackMessage$1(payload, channel, message) {
 				}
 			}
 		],
-		text: `${message} -- <${html_url}|${title}>`,
+		text: `${message} -- <${html_url}|${escapeMrkdwn(title)}>`,
 		mrkdwn: true,
 		unfurl_links: false,
 		unfurl_media: false
@@ -132509,11 +132520,11 @@ function formatSlackMessage(payload, channel, message) {
 				type: "section",
 				text: {
 					type: "mrkdwn",
-					text: `<${html_url}|${title}>`
+					text: `<${html_url}|${escapeMrkdwn(title)}>`
 				}
 			}
 		],
-		text: `${message} -- <${html_url}|${title}>`,
+		text: `${message} -- <${html_url}|${escapeMrkdwn(title)}>`,
 		mrkdwn: true,
 		unfurl_links: false,
 		unfurl_media: false
