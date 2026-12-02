@@ -105249,7 +105249,7 @@ async function createLinearIssue(title, description, teamId, apiKey) {
 		return null;
 	}
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/tslib.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/tslib.mjs
 function __classPrivateFieldSet(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -105261,7 +105261,7 @@ function __classPrivateFieldGet(receiver, state, kind, f) {
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
 	return kind === "m" ? f : kind === "a" ? f.call(receiver) : f ? f.value : state.get(receiver);
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/utils/uuid.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/utils/uuid.mjs
 /**
 * https://stackoverflow.com/a/2117523
 */
@@ -105275,7 +105275,7 @@ let uuid4 = function() {
 	const randomByte = crypto ? () => crypto.getRandomValues(u8)[0] : () => Math.random() * 255 & 255;
 	return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (+c ^ randomByte() & 15 >> +c / 4).toString(16));
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/errors.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/errors.mjs
 function isAbortError(err) {
 	return typeof err === "object" && err !== null && ("name" in err && err.name === "AbortError" || "message" in err && String(err.message).includes("FetchRequestCanceledException"));
 }
@@ -105297,7 +105297,7 @@ const castToError = (err) => {
 	}
 	return new Error(err);
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/core/error.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/core/error.mjs
 var OpenAIError = class extends Error {};
 var APIError = class APIError extends OpenAIError {
 	constructor(status, error, message, headers) {
@@ -105369,7 +105369,7 @@ var ContentFilterFinishReasonError = class extends OpenAIError {
 		super(`Could not parse response content as the request was rejected by the content filter`);
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/utils/values.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/utils/values.mjs
 const startsWithSchemeRegexp = /^[a-z][a-z0-9+.-]*:/i;
 const isAbsoluteURL = (url) => {
 	return startsWithSchemeRegexp.test(url);
@@ -105402,9 +105402,9 @@ const safeJSON = (text) => {
 		return;
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/utils/sleep.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/utils/sleep.mjs
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/utils/log.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/utils/log.mjs
 const levelNumbers = {
 	off: 0,
 	error: 200,
@@ -105456,9 +105456,9 @@ const formatRequestDetails = (details) => {
 	}
 	return details;
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/version.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/version.mjs
 const VERSION = "5.3.0";
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/detect-platform.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/detect-platform.mjs
 const isRunningInBrowser = () => {
 	return typeof window !== "undefined" && typeof window.document !== "undefined" && typeof navigator !== "undefined";
 };
@@ -105575,7 +105575,7 @@ let _platformHeaders;
 const getPlatformHeaders = () => {
 	return _platformHeaders ?? (_platformHeaders = getPlatformProperties());
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/shims.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/shims.mjs
 function getDefaultFetch() {
 	if (typeof fetch !== "undefined") return fetch;
 	throw new Error("`fetch` is not defined as a global; Either pass `fetch` to the client, `new OpenAI({ fetch })` or polyfill the global, `globalThis.fetch = fetch`");
@@ -105648,20 +105648,20 @@ async function CancelReadableStream(stream) {
 	reader.releaseLock();
 	await cancelPromise;
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/request-options.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/request-options.mjs
 const FallbackEncoder = ({ headers, body }) => {
 	return {
 		bodyHeaders: { "content-type": "application/json" },
 		body: JSON.stringify(body)
 	};
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/qs/formats.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/qs/formats.mjs
 const default_format = "RFC3986";
 const formatters = {
 	RFC1738: (v) => String(v).replace(/%20/g, "+"),
 	RFC3986: (v) => String(v)
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/qs/utils.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/qs/utils.mjs
 const is_array$1 = Array.isArray;
 const hex_table = (() => {
 	const array = [];
@@ -105719,7 +105719,7 @@ function maybe_map(val, fn) {
 	}
 	return fn(val);
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/qs/stringify.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/qs/stringify.mjs
 const has = Object.prototype.hasOwnProperty;
 const array_prefix_generators = {
 	brackets(prefix) {
@@ -105897,7 +105897,7 @@ function stringify(object, opts = {}) {
 	}
 	return joined.length > 0 ? prefix + joined : "";
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/utils/bytes.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/utils/bytes.mjs
 function concatBytes(buffers) {
 	let length = 0;
 	for (const buffer of buffers) length += buffer.length;
@@ -105919,7 +105919,7 @@ function decodeUTF8(bytes) {
 	let decoder;
 	return (decodeUTF8_ ?? (decoder = new globalThis.TextDecoder(), decodeUTF8_ = decoder.decode.bind(decoder)))(bytes);
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/decoders/line.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/decoders/line.mjs
 var _LineDecoder_buffer;
 var _LineDecoder_carriageReturnIndex;
 /**
@@ -106004,7 +106004,7 @@ function findDoubleNewlineIndex(buffer) {
 	}
 	return -1;
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/core/streaming.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/core/streaming.mjs
 var Stream = class Stream {
 	constructor(iterator, controller) {
 		this.iterator = iterator;
@@ -106223,7 +106223,7 @@ function partition(str, delimiter) {
 		""
 	];
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/parse.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/parse.mjs
 async function defaultParseResponse(client, props) {
 	const { response, requestLogID, retryOfRequestLogID, startTime } = props;
 	const body = await (async () => {
@@ -106254,7 +106254,7 @@ function addRequestID(value, response) {
 		enumerable: false
 	});
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/core/api-promise.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/core/api-promise.mjs
 var _APIPromise_client;
 /**
 * A subclass of `Promise` providing additional helper methods
@@ -106322,7 +106322,7 @@ var APIPromise = class APIPromise extends Promise {
 	}
 };
 _APIPromise_client = /* @__PURE__ */ new WeakMap();
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/core/pagination.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/core/pagination.mjs
 var _AbstractPage_client;
 var AbstractPage = class {
 	constructor(client, response, body, options) {
@@ -106420,7 +106420,7 @@ var CursorPage = class extends AbstractPage {
 		};
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/uploads.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/uploads.mjs
 const checkFileSupport = () => {
 	if (typeof File === "undefined") {
 		const { process } = globalThis;
@@ -106488,7 +106488,7 @@ const addFormValue = async (form, key, value) => {
 	else if (typeof value === "object") await Promise.all(Object.entries(value).map(([name, prop]) => addFormValue(form, `${key}[${name}]`, prop)));
 	else throw new TypeError(`Invalid value given to form, expected a string, number, boolean, object, Array, File or Blob but got ${value} instead`);
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/to-file.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/to-file.mjs
 /**
 * This check adds the arrayBuffer() method type because it is available and used at runtime
 */
@@ -106545,13 +106545,13 @@ function propsForError(value) {
 	if (typeof value !== "object" || value === null) return "";
 	return `; props: [${Object.getOwnPropertyNames(value).map((p) => `"${p}"`).join(", ")}]`;
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/core/resource.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/core/resource.mjs
 var APIResource = class {
 	constructor(client) {
 		this._client = client;
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/utils/path.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/utils/path.mjs
 /**
 * Percent-encode everything that isn't safe to have in a path without encoding safe chars.
 *
@@ -106593,7 +106593,7 @@ const createPathTagFunction = (pathEncoder = encodeURIPath) => function path(sta
 * URI-encodes path params and ensures no unsafe /./ or /../ path segments are introduced.
 */
 const path$1 = createPathTagFunction(encodeURIPath);
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/chat/completions/messages.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/chat/completions/messages.mjs
 var Messages$1 = class extends APIResource {
 	/**
 	* Get the messages in a stored chat completion. Only Chat Completions that have
@@ -106616,18 +106616,18 @@ var Messages$1 = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/RunnableFunction.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/RunnableFunction.mjs
 function isRunnableFunctionWithParse(fn) {
 	return typeof fn.parse === "function";
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/chatCompletionUtils.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/chatCompletionUtils.mjs
 const isAssistantMessage = (message) => {
 	return message?.role === "assistant";
 };
 const isToolMessage = (message) => {
 	return message?.role === "tool";
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/EventStream.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/EventStream.mjs
 var _EventStream_instances;
 var _EventStream_connectedPromise;
 var _EventStream_resolveConnectedPromise;
@@ -106795,7 +106795,7 @@ _EventStream_connectedPromise = /* @__PURE__ */ new WeakMap(), _EventStream_reso
 	}
 	return this._emit("error", new OpenAIError(String(error)));
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/parser.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/parser.mjs
 function isAutoParsableResponseFormat(response_format) {
 	return response_format?.["$brand"] === "auto-parseable-response-format";
 }
@@ -106867,7 +106867,7 @@ function validateInputTools(tools) {
 		if (tool.function.strict !== true) throw new OpenAIError(`The \`${tool.function.name}\` tool is not marked with \`strict: true\`. Only strict function tools can be auto-parsed`);
 	}
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/AbstractChatCompletionRunner.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/AbstractChatCompletionRunner.mjs
 var _AbstractChatCompletionRunner_instances;
 var _AbstractChatCompletionRunner_getFinalContent;
 var _AbstractChatCompletionRunner_getFinalMessage;
@@ -107110,7 +107110,7 @@ _AbstractChatCompletionRunner_instances = /* @__PURE__ */ new WeakSet(), _Abstra
 }, _AbstractChatCompletionRunner_stringifyFunctionCallResult = function _AbstractChatCompletionRunner_stringifyFunctionCallResult(rawContent) {
 	return typeof rawContent === "string" ? rawContent : rawContent === void 0 ? "undefined" : JSON.stringify(rawContent);
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/ChatCompletionRunner.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/ChatCompletionRunner.mjs
 var ChatCompletionRunner = class ChatCompletionRunner extends AbstractChatCompletionRunner {
 	static runTools(client, params, options) {
 		const runner = new ChatCompletionRunner();
@@ -107129,7 +107129,7 @@ var ChatCompletionRunner = class ChatCompletionRunner extends AbstractChatComple
 		if (isAssistantMessage(message) && message.content) this._emit("content", message.content);
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/_vendor/partial-json-parser/parser.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/_vendor/partial-json-parser/parser.mjs
 const Allow = {
 	STR: 1,
 	NUM: 2,
@@ -107305,7 +107305,7 @@ const _parseJSON = (jsonString, allow) => {
 	return parseAny();
 };
 const partialParse = (input) => parseJSON(input, Allow.ALL ^ Allow.NUM);
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/ChatCompletionStream.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/ChatCompletionStream.mjs
 var _ChatCompletionStream_instances;
 var _ChatCompletionStream_params;
 var _ChatCompletionStream_choiceEventStates;
@@ -107731,7 +107731,7 @@ function finalizeChatCompletion(snapshot, params) {
 function str(x) {
 	return JSON.stringify(x);
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/ChatCompletionStreamingRunner.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/ChatCompletionStreamingRunner.mjs
 var ChatCompletionStreamingRunner = class ChatCompletionStreamingRunner extends ChatCompletionStream {
 	static fromReadableStream(stream) {
 		const runner = new ChatCompletionStreamingRunner(null);
@@ -107751,7 +107751,7 @@ var ChatCompletionStreamingRunner = class ChatCompletionStreamingRunner extends 
 		return runner;
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/chat/completions/completions.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/chat/completions/completions.mjs
 var Completions$1 = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -107849,7 +107849,7 @@ var Completions$1 = class extends APIResource {
 	}
 };
 Completions$1.Messages = Messages$1;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/chat/chat.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/chat/chat.mjs
 var Chat = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -107857,7 +107857,7 @@ var Chat = class extends APIResource {
 	}
 };
 Chat.Completions = Completions$1;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/headers.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/headers.mjs
 const brand_privateNullableHeaders = Symbol("brand.privateNullableHeaders");
 const isArray = Array.isArray;
 function* iterateHeaders(headers) {
@@ -107917,7 +107917,7 @@ const buildHeaders = (newHeaders) => {
 		nulls: nullHeaders
 	};
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/audio/speech.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/audio/speech.mjs
 var Speech = class extends APIResource {
 	/**
 	* Generates audio from the input text.
@@ -107943,7 +107943,7 @@ var Speech = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/audio/transcriptions.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/audio/transcriptions.mjs
 var Transcriptions = class extends APIResource {
 	create(body, options) {
 		return this._client.post("/audio/transcriptions", multipartFormRequestOptions({
@@ -107954,7 +107954,7 @@ var Transcriptions = class extends APIResource {
 		}, this._client));
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/audio/translations.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/audio/translations.mjs
 var Translations = class extends APIResource {
 	create(body, options) {
 		return this._client.post("/audio/translations", multipartFormRequestOptions({
@@ -107964,7 +107964,7 @@ var Translations = class extends APIResource {
 		}, this._client));
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/audio/audio.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/audio/audio.mjs
 var Audio = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -107976,7 +107976,7 @@ var Audio = class extends APIResource {
 Audio.Transcriptions = Transcriptions;
 Audio.Translations = Translations;
 Audio.Speech = Speech;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/batches.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/batches.mjs
 var Batches = class extends APIResource {
 	/**
 	* Creates and executes a batch from an uploaded file of requests
@@ -108011,7 +108011,7 @@ var Batches = class extends APIResource {
 		return this._client.post(path$1`/batches/${batchID}/cancel`, options);
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/beta/assistants.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/beta/assistants.mjs
 var Assistants = class extends APIResource {
 	/**
 	* Create an assistant with a model and instructions.
@@ -108097,7 +108097,7 @@ var Assistants = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/beta/realtime/sessions.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/beta/realtime/sessions.mjs
 var Sessions = class extends APIResource {
 	/**
 	* Create an ephemeral API token for use in client-side applications with the
@@ -108122,7 +108122,7 @@ var Sessions = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/beta/realtime/transcription-sessions.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/beta/realtime/transcription-sessions.mjs
 var TranscriptionSessions = class extends APIResource {
 	/**
 	* Create an ephemeral API token for use in client-side applications with the
@@ -108147,7 +108147,7 @@ var TranscriptionSessions = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/beta/realtime/realtime.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/beta/realtime/realtime.mjs
 var Realtime = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -108157,7 +108157,7 @@ var Realtime = class extends APIResource {
 };
 Realtime.Sessions = Sessions;
 Realtime.TranscriptionSessions = TranscriptionSessions;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/beta/threads/messages.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/beta/threads/messages.mjs
 /**
 * @deprecated The Assistants API is deprecated in favor of the Responses API
 */
@@ -108224,7 +108224,7 @@ var Messages = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/beta/threads/runs/steps.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/beta/threads/runs/steps.mjs
 /**
 * @deprecated The Assistants API is deprecated in favor of the Responses API
 */
@@ -108256,7 +108256,7 @@ var Steps = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/utils/base64.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/utils/base64.mjs
 /**
 * Converts a Base64 encoded string to a Float32Array.
 * @param base64Str - The Base64 encoded string.
@@ -108274,7 +108274,7 @@ const toFloat32Array = (base64Str) => {
 		return Array.from(new Float32Array(bytes.buffer));
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/internal/utils/env.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/internal/utils/env.mjs
 /**
 * Read an environment variable.
 *
@@ -108286,7 +108286,7 @@ const readEnv = (env) => {
 	if (typeof globalThis.process !== "undefined") return globalThis.process.env?.[env]?.trim() ?? void 0;
 	if (typeof globalThis.Deno !== "undefined") return globalThis.Deno.env?.get?.(env)?.trim();
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/AssistantStream.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/AssistantStream.mjs
 var _AssistantStream_instances;
 var _a$1;
 var _AssistantStream_events;
@@ -108758,7 +108758,7 @@ _a$1 = AssistantStream, _AssistantStream_addEvent = function _AssistantStream_ad
 			}
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/beta/threads/runs/runs.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/beta/threads/runs/runs.mjs
 /**
 * @deprecated The Assistants API is deprecated in favor of the Responses API
 */
@@ -108919,7 +108919,7 @@ var Runs$1 = class extends APIResource {
 	}
 };
 Runs$1.Steps = Steps;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/beta/threads/threads.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/beta/threads/threads.mjs
 /**
 * @deprecated The Assistants API is deprecated in favor of the Responses API
 */
@@ -109001,7 +109001,7 @@ var Threads = class extends APIResource {
 };
 Threads.Runs = Runs$1;
 Threads.Messages = Messages;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/beta/beta.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/beta/beta.mjs
 var Beta = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -109013,7 +109013,7 @@ var Beta = class extends APIResource {
 Beta.Realtime = Realtime;
 Beta.Assistants = Assistants;
 Beta.Threads = Threads;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/completions.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/completions.mjs
 var Completions = class extends APIResource {
 	create(body, options) {
 		return this._client.post("/completions", {
@@ -109023,7 +109023,7 @@ var Completions = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/containers/files/content.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/containers/files/content.mjs
 var Content = class extends APIResource {
 	/**
 	* Retrieve Container File Content
@@ -109037,7 +109037,7 @@ var Content = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/containers/files/files.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/containers/files/files.mjs
 var Files$2 = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -109083,7 +109083,7 @@ var Files$2 = class extends APIResource {
 	}
 };
 Files$2.Content = Content;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/containers/containers.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/containers/containers.mjs
 var Containers = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -109124,7 +109124,7 @@ var Containers = class extends APIResource {
 	}
 };
 Containers.Files = Files$2;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/embeddings.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/embeddings.mjs
 var Embeddings = class extends APIResource {
 	/**
 	* Creates an embedding vector representing the input text.
@@ -109160,7 +109160,7 @@ var Embeddings = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/evals/runs/output-items.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/evals/runs/output-items.mjs
 var OutputItems = class extends APIResource {
 	/**
 	* Get an evaluation run output item by ID.
@@ -109180,7 +109180,7 @@ var OutputItems = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/evals/runs/runs.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/evals/runs/runs.mjs
 var Runs = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -109229,7 +109229,7 @@ var Runs = class extends APIResource {
 	}
 };
 Runs.OutputItems = OutputItems;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/evals/evals.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/evals/evals.mjs
 var Evals = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -109281,7 +109281,7 @@ var Evals = class extends APIResource {
 	}
 };
 Evals.Runs = Runs;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/files.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/files.mjs
 var Files$1 = class extends APIResource {
 	/**
 	* Upload a file that can be used across various endpoints. Individual files can be
@@ -109362,9 +109362,9 @@ var Files$1 = class extends APIResource {
 		return file;
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/fine-tuning/methods.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/fine-tuning/methods.mjs
 var Methods = class extends APIResource {};
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/fine-tuning/alpha/graders.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/fine-tuning/alpha/graders.mjs
 var Graders$1 = class extends APIResource {
 	/**
 	* Run a grader.
@@ -109413,7 +109413,7 @@ var Graders$1 = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/fine-tuning/alpha/alpha.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/fine-tuning/alpha/alpha.mjs
 var Alpha = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -109421,7 +109421,7 @@ var Alpha = class extends APIResource {
 	}
 };
 Alpha.Graders = Graders$1;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/fine-tuning/checkpoints/permissions.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/fine-tuning/checkpoints/permissions.mjs
 var Permissions = class extends APIResource {
 	/**
 	* **NOTE:** Calling this endpoint requires an [admin API key](../admin-api-keys).
@@ -109490,7 +109490,7 @@ var Permissions = class extends APIResource {
 		return this._client.delete(path$1`/fine_tuning/checkpoints/${fine_tuned_model_checkpoint}/permissions/${permissionID}`, options);
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/fine-tuning/checkpoints/checkpoints.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/fine-tuning/checkpoints/checkpoints.mjs
 var Checkpoints$1 = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -109498,7 +109498,7 @@ var Checkpoints$1 = class extends APIResource {
 	}
 };
 Checkpoints$1.Permissions = Permissions;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/fine-tuning/jobs/checkpoints.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/fine-tuning/jobs/checkpoints.mjs
 var Checkpoints = class extends APIResource {
 	/**
 	* List checkpoints for a fine-tuning job.
@@ -109520,7 +109520,7 @@ var Checkpoints = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/fine-tuning/jobs/jobs.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/fine-tuning/jobs/jobs.mjs
 var Jobs = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -109641,7 +109641,7 @@ var Jobs = class extends APIResource {
 	}
 };
 Jobs.Checkpoints = Checkpoints;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/fine-tuning/fine-tuning.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/fine-tuning/fine-tuning.mjs
 var FineTuning = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -109655,9 +109655,9 @@ FineTuning.Methods = Methods;
 FineTuning.Jobs = Jobs;
 FineTuning.Checkpoints = Checkpoints$1;
 FineTuning.Alpha = Alpha;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/graders/grader-models.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/graders/grader-models.mjs
 var GraderModels = class extends APIResource {};
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/graders/graders.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/graders/graders.mjs
 var Graders = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -109665,7 +109665,7 @@ var Graders = class extends APIResource {
 	}
 };
 Graders.GraderModels = GraderModels;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/images.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/images.mjs
 var Images = class extends APIResource {
 	/**
 	* Creates a variation of a given image. This endpoint only supports `dall-e-2`.
@@ -109719,7 +109719,7 @@ var Images = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/models.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/models.mjs
 var Models = class extends APIResource {
 	/**
 	* Retrieves a model instance, providing basic information about the model such as
@@ -109743,7 +109743,7 @@ var Models = class extends APIResource {
 		return this._client.delete(path$1`/models/${model}`, options);
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/moderations.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/moderations.mjs
 var Moderations = class extends APIResource {
 	/**
 	* Classifies if text and/or image inputs are potentially harmful. Learn more in
@@ -109756,7 +109756,7 @@ var Moderations = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/ResponsesParser.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/ResponsesParser.mjs
 function maybeParseResponse(response, params) {
 	if (!params || !hasAutoParseableInput(params)) return {
 		...response,
@@ -109844,7 +109844,7 @@ function addOutputText(rsp) {
 	}
 	rsp.output_text = texts.join("");
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/responses/ResponseStream.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/responses/ResponseStream.mjs
 var _ResponseStream_instances;
 var _ResponseStream_params;
 var _ResponseStream_currentResponseSnapshot;
@@ -110052,7 +110052,7 @@ var ResponseStream = class ResponseStream extends EventStream {
 function finalizeResponse(snapshot, params) {
 	return maybeParseResponse(snapshot, params);
 }
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/responses/input-items.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/responses/input-items.mjs
 var InputItems = class extends APIResource {
 	/**
 	* Returns a list of input items for a given response.
@@ -110074,7 +110074,7 @@ var InputItems = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/responses/responses.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/responses/responses.mjs
 var Responses = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -110139,7 +110139,7 @@ var Responses = class extends APIResource {
 	}
 };
 Responses.InputItems = InputItems;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/uploads/parts.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/uploads/parts.mjs
 var Parts = class extends APIResource {
 	/**
 	* Adds a
@@ -110161,7 +110161,7 @@ var Parts = class extends APIResource {
 		}, this._client));
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/uploads/uploads.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/uploads/uploads.mjs
 var Uploads = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -110223,7 +110223,7 @@ var Uploads = class extends APIResource {
 	}
 };
 Uploads.Parts = Parts;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/lib/Util.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/lib/Util.mjs
 /**
 * Like `Promise.allSettled()` but throws an error if any promises are rejected.
 */
@@ -110238,7 +110238,7 @@ const allSettledWithThrow = async (promises) => {
 	for (const result of results) if (result.status === "fulfilled") values.push(result.value);
 	return values;
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/vector-stores/file-batches.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/vector-stores/file-batches.mjs
 var FileBatches = class extends APIResource {
 	/**
 	* Create a vector store file batch.
@@ -110350,7 +110350,7 @@ var FileBatches = class extends APIResource {
 		return await this.createAndPoll(vectorStoreId, { file_ids: allFileIds });
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/vector-stores/files.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/vector-stores/files.mjs
 var Files = class extends APIResource {
 	/**
 	* Create a vector store file by attaching a
@@ -110481,7 +110481,7 @@ var Files = class extends APIResource {
 		});
 	}
 };
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/resources/vector-stores/vector-stores.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/resources/vector-stores/vector-stores.mjs
 var VectorStores = class extends APIResource {
 	constructor() {
 		super(...arguments);
@@ -110551,7 +110551,7 @@ var VectorStores = class extends APIResource {
 };
 VectorStores.Files = Files;
 VectorStores.FileBatches = FileBatches;
-// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.22.1/node_modules/openai/client.mjs
+// ../../../node_modules/.pnpm/openai@5.3.0_ws@8.23.1/node_modules/openai/client.mjs
 var _a;
 var _OpenAI_encoder;
 /**
