@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [9.2.1-alpha] - unreleased
+
+This is an alpha version! The changes listed here are not final.
+
+### Changed
+- Update package dependencies.
+
 ## [9.2.0] - 2026-12-01
 ### Added
 - Add Labels: Remove project labels the action added once a PR no longer touches that project. [#54634]
@@ -374,6 +381,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release
 
+[9.2.1-alpha]: https://github.com/Automattic/action-repo-gardening/compare/v9.2.0...v9.2.1-alpha
 [9.2.0]: https://github.com/Automattic/action-repo-gardening/compare/v9.1.1...v9.2.0
 [9.1.1]: https://github.com/Automattic/action-repo-gardening/compare/v9.1.0...v9.1.1
 [9.1.0]: https://github.com/Automattic/action-repo-gardening/compare/v9.0.0...v9.1.0
