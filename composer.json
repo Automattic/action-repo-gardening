@@ -1,9 +1,18 @@
 {
 	"name": "automattic/action-repo-gardening",
 	"description": "GitHub Action to manage Pull Requests and issues in your Open Source project (automate labelling, milestones, feedback to PR authors, ...).",
-	"type": "project",
 	"license": "GPL-2.0-or-later",
-	"require": {},
+	"type": "project",
+	"extra": {
+		"autorelease": true,
+		"autotagger": {
+			"major": true
+		},
+		"changelogger": {
+			"link-template": "https://github.com/Automattic/action-repo-gardening/compare/v${old}...v${new}"
+		},
+		"mirror-repo": "Automattic/action-repo-gardening"
+	},
 	"scripts": {
 		"build-development": [
 			"pnpm run build"
@@ -14,15 +23,5 @@
 		"test-js-coverage": [
 			"pnpm run test-coverage"
 		]
-	},
-	"extra": {
-		"autotagger": {
-			"major": true
-		},
-		"autorelease": true,
-		"mirror-repo": "Automattic/action-repo-gardening",
-		"changelogger": {
-			"link-template": "https://github.com/Automattic/action-repo-gardening/compare/v${old}...v${new}"
-		}
 	}
 }
